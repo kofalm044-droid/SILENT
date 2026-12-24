@@ -303,7 +303,7 @@ public class ExampleMod implements ClientModInitializer {
 
 			Holder<MobEffect> holder = effect.getEffect();
 			MobEffect mobEffect = holder.value();
-			String name = mobEffect.getDisplayName().getString();
+			String name = Component.translatable(mobEffect.getDescriptionId()).getString();
 			int amp = effect.getAmplifier();
 			String title = amp > 0 ? name + " " + toRoman(amp + 1) : name;
 			String time = formatDuration(effect.getDuration());
@@ -576,4 +576,3 @@ public class ExampleMod implements ClientModInitializer {
 		}
 	}
 }
-```[cite: 5]
