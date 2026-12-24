@@ -302,15 +302,14 @@ public class ExampleMod implements ClientModInitializer {
 			drawStyledCard(graphics, x, y, cardW, cardH, timeSec, phase);
 
 			Holder<MobEffect> holder = effect.getEffect();
-			MobEffect mobEffect = holder.value();
-			String name = mobEffect.getDisplayName().getString();
+			String name = holder.unwrapKey()
+					.map(key -> Component.translatable("effect." + key.location().getNamespace() + "." + key.location().getPath()).getString())
+					.orElse("Effect");
 			int amp = effect.getAmplifier();
 			String title = amp > 0 ? name + " " + toRoman(amp + 1) : name;
 			String time = formatDuration(effect.getDuration());
 
-			int accent = 0xFF38D6FF;
-			graphics.fill(x + 6, y + 6, x + 18, y + 18, accent);
-
+			graphics.fill(x + 6, y + 6, x + 18, y + 18, 0xFF38D6FF);
 			graphics.drawString(client.font, trimToWidth(client.font, title, cardW - 28), x + 23, y + 4, TEXT_MAIN, false);
 			graphics.drawString(client.font, time, x + 23, y + 14, TEXT_SUB, false);
 
