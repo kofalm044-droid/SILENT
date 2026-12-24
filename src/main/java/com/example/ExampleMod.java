@@ -11,10 +11,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -191,8 +191,8 @@ public class ExampleMod implements ClientModInitializer {
 			return;
 		}
 		float pitch = enabled ? 1.35F : 0.85F;
-		client.player.playNotifySound(SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.PLAYERS, 0.7F, pitch);
-		client.player.playNotifySound(SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.35F, pitch * 1.1F);
+		client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_CHIME.value(), pitch, 0.7F));
+		client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.EXPERIENCE_ORB_PICKUP.value(), pitch * 1.1F, 0.35F));
 	}
 
 	private static void useHotbarItemByKeywords(Minecraft client, String... keywords) {
@@ -300,10 +300,7 @@ public class ExampleMod implements ClientModInitializer {
 			drawStyledCard(graphics, x, y, cardW, cardH, timeSec, phase);
 
 			Holder<MobEffect> holder = effect.getEffect();
-			String reg = holder.getRegisteredName();
-			int colon = reg.indexOf(':');
-			String path = colon >= 0 ? reg.substring(colon + 1) : reg;
-			String name = Component.translatable("effect." + (colon >= 0 ? reg.substring(0, colon) : "minecraft") + "." + path).getString();
+			String name = holder.value().getClass().getSimpleName();
 			int amp = effect.getAmplifier();
 			String title = amp > 0 ? name + " " + toRoman(amp + 1) : name;
 			String time = formatDuration(effect.getDuration());
