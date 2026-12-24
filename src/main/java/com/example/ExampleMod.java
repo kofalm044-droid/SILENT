@@ -10,9 +10,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.PlayerFaceRenderer;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
@@ -302,15 +300,14 @@ public class ExampleMod implements ClientModInitializer {
 			drawStyledCard(graphics, x, y, cardW, cardH, timeSec, phase);
 
 			Holder<MobEffect> holder = effect.getEffect();
-			MobEffect mobEffect = holder.value();
-			String name = Component.translatable(mobEffect.getDescriptionId()).getString();
+			String name = holder.unwrapKey()
+					.map(key -> Component.translatable("effect." + key.identifier().getNamespace() + "." + key.identifier().getPath()).getString())
+					.orElse("Effect");
 			int amp = effect.getAmplifier();
 			String title = amp > 0 ? name + " " + toRoman(amp + 1) : name;
 			String time = formatDuration(effect.getDuration());
 
-			int accent = 0xFF38D6FF;
-			graphics.fill(x + 6, y + 6, x + 18, y + 18, accent);
-
+			graphics.fill(x + 6, y + 6, x + 18, y + 18, 0xFF38D6FF);
 			graphics.drawString(client.font, trimToWidth(client.font, title, cardW - 28), x + 23, y + 4, TEXT_MAIN, false);
 			graphics.drawString(client.font, time, x + 23, y + 14, TEXT_SUB, false);
 
@@ -337,11 +334,7 @@ public class ExampleMod implements ClientModInitializer {
 		int faceSize = 30;
 		int faceX = x + 7;
 		int faceY = y + 7;
-		if (target instanceof AbstractClientPlayer playerTarget) {
-			PlayerFaceRenderer.draw(graphics, playerTarget.getSkin(), faceX, faceY, faceSize);
-		} else {
-			graphics.fill(faceX, faceY, faceX + faceSize, faceY + faceSize, 0xFF102444);
-		}
+		graphics.fill(faceX, faceY, faceX + faceSize, faceY + faceSize, 0xFF102444);
 		drawThreeColorBorder(graphics, faceX - 1, faceY - 1, faceSize + 2, faceSize + 2, timeSec, 1.1F);
 
 		String name = target.getName().getString();
