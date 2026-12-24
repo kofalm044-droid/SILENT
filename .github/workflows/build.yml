@@ -19,11 +19,15 @@ jobs:
           distribution: temurin
           java-version: "25"
 
+      - name: Check branch and commit
+        run: |
+          git rev-parse --abbrev-ref HEAD
+          git rev-parse HEAD
+          git log -n 1 --oneline
+          rm -rf .gradle/loom-cache build/libs
+
       - name: Grant gradlew permission
         run: chmod +x gradlew
-
-      - name: Clean build output
-        run: rm -rf build/libs
 
       - name: Build mod
         run: ./gradlew clean build --no-daemon --rerun-tasks --stacktrace
