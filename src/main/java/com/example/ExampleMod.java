@@ -12,7 +12,9 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -300,9 +302,12 @@ public class ExampleMod implements ClientModInitializer {
 			drawStyledCard(graphics, x, y, cardW, cardH, timeSec, phase);
 
 			Holder<MobEffect> holder = effect.getEffect();
-			String name = holder.unwrapKey()
-					.map(key -> Component.translatable("effect." + key.identifier().getNamespace() + "." + key.identifier().getPath()).getString())
-					.orElse("Effect");
+			ResourceLocation id = holder.unwrapKey()
+					.map(key -> key.location())
+					.orElseGet(() -> BuiltInRegistries.MOB_EFFECT.getKey(holder.value()));
+			String name = id != null
+					? Component.translatable("effect." + id.getNamespace() + "." + id.getPath()).getString()
+					: "Effect";
 			int amp = effect.getAmplifier();
 			String title = amp > 0 ? name + " " + toRoman(amp + 1) : name;
 			String time = formatDuration(effect.getDuration());
@@ -569,4 +574,3 @@ public class ExampleMod implements ClientModInitializer {
 		}
 	}
 }
-```[cite: 8]
