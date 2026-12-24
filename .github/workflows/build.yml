@@ -28,13 +28,10 @@ jobs:
       - name: Build mod
         run: ./gradlew clean build --no-daemon --rerun-tasks --stacktrace
 
-      - name: List build libs
-        run: ls -la build/libs
-
       - name: Upload mod jar
         uses: actions/upload-artifact@v4
         with:
-          name: silenthud-${{ github.ref_name }}-r${{ github.run_id }}-${{ github.sha }}
+          name: silenthud-${{ github.ref_name }}-${{ github.run_id }}
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar
