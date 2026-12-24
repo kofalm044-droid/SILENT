@@ -1,4 +1,4 @@
-package com.example.hud;
+package com.example;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
@@ -32,7 +32,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-public class SilentHud implements ClientModInitializer {
+public class ExampleMod implements ClientModInitializer {
 	private static final int BG_DARK = 0xD4040710;
 	private static final int BG_BLUE = 0xC2091E42;
 	private static final int TEXT_MAIN = 0xFFF5F9FF;
