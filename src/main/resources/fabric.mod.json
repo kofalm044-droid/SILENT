@@ -6,7 +6,7 @@
   "environment": "client",
   "entrypoints": {
     "client": [
-      "com.example.hud.SilentHud"
+      "com.example.ExampleMod"
     ]
   },
   "depends": {
