@@ -302,12 +302,13 @@ public class ExampleMod implements ClientModInitializer {
 			drawStyledCard(graphics, x, y, cardW, cardH, timeSec, phase);
 
 			Holder<MobEffect> holder = effect.getEffect();
-			String name = holder.value().getDisplayName().getString();
+			MobEffect mobEffect = holder.value();
+			String name = mobEffect.getDisplayName().getString();
 			int amp = effect.getAmplifier();
 			String title = amp > 0 ? name + " " + toRoman(amp + 1) : name;
 			String time = formatDuration(effect.getDuration());
 
-			int accent = (effect.getEffect().value().getColor() & 0x00FFFFFF) | 0xFF000000;
+			int accent = 0xFF38D6FF;
 			graphics.fill(x + 6, y + 6, x + 18, y + 18, accent);
 
 			graphics.drawString(client.font, trimToWidth(client.font, title, cardW - 28), x + 23, y + 4, TEXT_MAIN, false);
@@ -490,7 +491,8 @@ public class ExampleMod implements ClientModInitializer {
 		}
 		String ellipsis = "…";
 		int allowed = Math.max(0, maxWidth - font.width(ellipsis));
-		return font.substrByWidth(text, allowed) + ellipsis;
+		String trimmed = font.substrByWidth(Component.literal(text), allowed).getString();
+		return trimmed + ellipsis;
 	}
 
 	public static class SilentHudMenuScreen extends Screen {
@@ -574,3 +576,4 @@ public class ExampleMod implements ClientModInitializer {
 		}
 	}
 }
+```[cite: 5]
