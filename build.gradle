@@ -2,7 +2,7 @@ plugins {
 	id 'fabric-loom' version '1.14-SNAPSHOT'
 }
 
-version = '1.21.11-r3'
+version = '1.21.11-r4'
 group = 'com.example'
 
 base {
