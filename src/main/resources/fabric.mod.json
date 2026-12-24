@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "silenthud",
-  "version": "1.21.11-r2",
+  "version": "1.21.11-r3",
   "name": "SilentHud",
   "environment": "client",
   "entrypoints": {
